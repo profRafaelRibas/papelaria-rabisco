@@ -1,30 +1,103 @@
-# 📦 Tutorial: Criação da Página de Contato Responsiva com Shadcn/UI no Next.js
+# 📦 Tutorial: Criação da Página de Contato Responsiva com Shadcn/UI e React-Leaflet no Next.js
 
-Neste tutorial, você aprenderá a criar do zero uma **Página de Contato** profissional e moderna no Next.js utilizando TypeScript, ícones da biblioteca Lucide, Tailwind CSS e componentes estruturados da **Shadcn/UI**.
+Neste tutorial, você aprenderá a criar do zero uma **Página de Contato** profissional e moderna no Next.js utilizando TypeScript, ícones da biblioteca Lucide, Tailwind CSS, componentes da **Shadcn/UI** e a poderosa biblioteca de mapas abertos **React-Leaflet** (OpenStreetMap).
 
 A página será estruturada em um layout totalmente responsivo:
-* **Visualização Desktop (Duas Colunas)**: Os canais de atendimento e o mapa integrado aparecem alinhados no lado esquerdo, enquanto o formulário de envio de mensagens ocupa a coluna da direita.
+* **Visualização Desktop (Duas Colunas)**: Os canais de atendimento e o mapa interativo aparecem no lado esquerdo, enquanto o formulário de mensagens ocupa a coluna da direita.
 * **Visualização Mobile (Uma Coluna)**: Todos os elementos se reorganizam verticalmente de forma fluida para garantir a melhor usabilidade em dispositivos móveis.
 
 ---
 
-## 🛠️ Passo 1: Instalando os Componentes do Shadcn/UI
+## 🛠️ Passo 1: Instalando os Componentes e Bibliotecas
 
-Para garantir que todos os elementos visuais do formulário e das seções tenham uma aparência moderna e consistente, utilizaremos os componentes oficiais da Shadcn/UI.
+Para estruturar a nossa página, precisaremos dos componentes visuais do Shadcn/UI e da biblioteca de mapas interativos Leaflet.
 
-Execute o seguinte comando no terminal na raiz do seu projeto para realizar a instalação conjunta das dependências necessárias:
+Execute os comandos a seguir no terminal na pasta raiz do seu projeto:
 
+### 1. Instalar os componentes Shadcn/UI
 ```bash
 npx shadcn@latest add card button input textarea label
 ```
 
-> **💡 Nota Técnica:** Esse comando CLI adiciona automaticamente os arquivos de interface `card.tsx`, `button.tsx`, `input.tsx`, `textarea.tsx` e `label.tsx` dentro do diretório `src/components/ui/`.
+### 2. Instalar as bibliotecas do mapa (Leaflet)
+```bash
+npm install leaflet react-leaflet
+```
+
+### 3. Instalar as tipagens de desenvolvimento para TypeScript
+```bash
+npm install --save-dev @types/leaflet
+```
 
 ---
 
-## 📁 Passo 2: Criando o Componente da Página de Contato
+## 🗺️ Passo 2: Criando o Componente de Mapa (`MapaContato.tsx`)
 
-No Next.js (App Router), as rotas são definidas por estruturas de pastas. Vamos criar a pasta de contato e estruturar a página principal.
+> **⚠️ Conceito Avançado do Next.js (SSR vs. APIs de Navegador):**
+> A biblioteca Leaflet foi desenvolvida para rodar diretamente no navegador, pois precisa acessar recursos globais como `window` e `document`. Como o Next.js pré-renderiza os componentes no servidor (Node.js) onde esses recursos não existem, importar a biblioteca de forma direta causaria o erro *ReferenceError: window is not defined*.
+>
+> Para solucionar este comportamento de forma profissional, criaremos o mapa em um componente isolado e utilizaremos o **Carregamento Dinâmico (dynamic import)** do Next.js com o parâmetro `ssr: false` para forçar a renderização apenas no lado do cliente.
+
+1. Navegue até a pasta `src/components/`.
+2. Crie o arquivo **`MapaContato.tsx`**.
+3. Insira o seguinte código (observe a importação do arquivo CSS do Leaflet e a correção por CDN do ícone do marcador, necessária para evitar falhas de empacotamento no Next.js):
+
+```tsx
+"use client"
+
+import React from "react"
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"
+import L from "leaflet"
+import "leaflet/dist/leaflet.css"
+
+// Correção de compatibilidade dos ícones do Leaflet com Next.js
+// Redefinimos os ativos do marcador padrão apontando diretamente para as CDNs oficiais
+const DefaultIcon = L.icon({
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+})
+
+L.Marker.prototype.options.icon = DefaultIcon
+
+export default function MapaContato() {
+  // Coordenadas da Avenida Paulista, 1000 - Bela Vista, São Paulo - SP
+  const position: [number, number] = [-23.561349, -46.652190]
+
+  return (
+    <div className="h-[300px] w-full z-10 relative">
+      <MapContainer 
+        center={position} 
+        zoom={16} 
+        scrollWheelZoom={false} 
+        className="h-full w-full"
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        <Marker position={position}>
+          <Popup>
+            <div className="text-slate-800 font-medium text-xs">
+              <strong>Papelaria Rabisco</strong> <br />
+              Av. Paulista, 1000.
+            </div>
+          </Popup>
+        </Marker>
+      </MapContainer>
+    </div>
+  )
+}
+```
+
+---
+
+## 📁 Passo 3: Criando a Página de Rota Principal (`page.tsx`)
+
+Agora, integraremos o mapa e as demais informações de contatos no arquivo de rota principal.
 
 1. Navegue até a pasta `src/app/`.
 2. Certifique-se de que existe a subpasta **`contato`** (se não houver, crie-a).
@@ -35,6 +108,7 @@ No Next.js (App Router), as rotas são definidas por estruturas de pastas. Vamos
 "use client"
 
 import React from "react"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -42,8 +116,17 @@ import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Mail, Phone, MapPin } from "lucide-react"
 
+// Importação Dinâmica de MapaContato com SSR desabilitado (ssr: false)
+const MapaContato = dynamic(() => import("@/components/MapaContato"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[300px] w-full bg-slate-100 flex items-center justify-center text-slate-500 font-medium">
+      Carregando mapa...
+    </div>
+  ),
+})
+
 export default function Contato() {
-  // Lógica de manipulação de envio do formulário
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
@@ -171,19 +254,10 @@ export default function Contato() {
               </CardContent>
             </Card>
 
-            {/* Mapa de Localização via Iframe */}
-            <Card className="overflow-hidden shadow-sm">
-              <CardContent className="p-0">
-                <iframe
-                  title="Mapa de Localização"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975870008537!2d-46.6521903246702!3d-23.56134967879893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m3!1d3657.1975870008537!2d-46.6521903246702!3d-23.56134967879893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1717270000000!5m2!1spt-BR!2sbr"
-                  width="100%"
-                  height="300"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+            {/* Bloco do Mapa com Leaflet Integrado */}
+            <Card className="overflow-hidden h-[302px] border border-slate-200 shadow-sm relative z-10">
+              <CardContent className="p-0 h-full w-full">
+                <MapaContato />
               </CardContent>
             </Card>
             
@@ -249,23 +323,19 @@ export default function Contato() {
 }
 ```
 
-> **⚠️ Detalhe de Implementação dos Ícones:** 
-> Observe que optamos pelo uso de **SVGs inline** nativos para as marcas das redes sociais (Instagram, Facebook e Youtube) em vez de importá-los diretamente da biblioteca `lucide-react`. 
-> Isso garante o funcionamento do código de maneira autossuficiente e evita problemas de compilação decorrentes de incompatibilidades de versões da biblioteca `lucide-react` instaladas no ambiente de cada estudante.
-
 ---
 
 ## 🖼️ Comparação Visual da Interface (Prints Reais do Sistema)
 
-Utilize os prints reais capturados diretamente do navegador para comparar o resultado obtido na sua implementação local:
+Utilize as capturas físicas reais realizadas no navegador para comparar e validar a qualidade do seu layout:
 
 ### 1. Visualização em Telas Desktop (Computadores)
-Em telas de desktops e notebooks, o Tailwind CSS distribui os elementos em um grid de **duas colunas**. A coluna esquerda abriga as informações básicas e o mapa, enquanto o formulário de mensagem ocupa a totalidade da coluna direita.
+Abaixo está o print real obtido na tela do computador. Note que o React-Leaflet renderiza os mapas com tiles OpenStreetMap com total nitidez, integrando perfeitamente a badge de crédito no canto inferior direito e o marcador personalizado de localização centralizado.
 
 ![Interface Desktop](/tutorial/contato_desktop.png)
 
 ### 2. Visualização em Telas Mobile (Celulares)
-Em telas de celulares ou tablets com largura reduzida, o grid responsivo adapta-se automaticamente, empilhando todos os cartões de interface de forma vertical para proporcionar uma leitura e navegação limpa por toque.
+Abaixo está o print real obtido em tela simulada de smartphone. Observe a fluidez com que a grade responsiva empilha os contêineres verticalmente, mantendo a área de digitação e navegação de mapa confortáveis para o usuário no celular.
 
 ![Interface Mobile](/tutorial/contato_mobile.png)
 
@@ -273,15 +343,15 @@ Em telas de celulares ou tablets com largura reduzida, o grid responsivo adapta-
 
 ## 🧐 Exercícios e Desafios Práticos
 
-Para consolidar e testar os seus conhecimentos sobre manipulação de formulários em React, tente implementar os seguintes aprimoramentos técnicos:
+Para consolidar as competências adquiridas de manipulação de estados e bibliotecas externas:
 
 1. **Monitoramento e Controle de Estado (`useState`)**:
-   Substitua o comportamento de envio padrão do formulário. Crie estados do React para armazenar e monitorar em tempo real o que o usuário digita nos campos `nome`, `email`, `assunto` e `mensagem`. No método de envio (`handleSubmit`), exiba no alerta uma mensagem personalizada contendo o nome e o e-mail coletados da pessoa.
-2. **Adicionando Atalho para Conversa via WhatsApp**:
-   Adicione um novo ícone de telefone ou mensagem nos Canais de Atendimento. Faça com que o clique neste elemento abra automaticamente uma aba externa direcionando o usuário para o link de conversa direta no WhatsApp (`https://wa.me/seu-numero-aqui`).
+   Substitua o comportamento de envio padrão do formulário. Crie estados locais no React para capturar e monitorar o que o usuário digita nos campos `nome`, `email`, `assunto` e `mensagem` em tempo real. No método de envio (`handleSubmit`), exiba no alerta uma mensagem personalizada contendo o nome e o e-mail coletados.
+2. **Personalizando o Popup do Mapa**:
+   Modifique o conteúdo dentro da tag `<Popup>` em `src/components/MapaContato.tsx` para exibir informações adicionais, como o horário de funcionamento da Papelaria Rabisco ou um link clicável direcionando o usuário para rotas externas de trânsito.
 3. **Explorando a Configuração de Foco Activo**:
-   Abra os arquivos de componente do Shadcn em `src/components/ui/input.tsx` e `src/components/ui/textarea.tsx` e analise as classes aplicadas. Tente modificar as propriedades de foco (`focus-visible:ring-...`) para que a borda do campo ativo utilize a cor primária específica da Papelaria Rabisco.
+   Abra os arquivos de componente do Shadcn em `src/components/ui/input.tsx` e `src/components/ui/textarea.tsx`. Tente modificar as propriedades de foco (`focus-visible:ring-...`) para que a borda utilize cores personalizadas associadas à Papelaria Rabisco.
 
 ---
 
-Você concluiu a construção de uma página de contato responsiva avançada utilizando Shadcn/UI, consolidando boas práticas de grid CSS, integração de mapa externo de forma segura e estruturação de formulários modernos com TypeScript! 💻
+Você concluiu com sucesso a criação de uma página de contato responsiva avançada utilizando Shadcn/UI e React-Leaflet, compreendendo na prática como contornar os limites do Server-Side Rendering (SSR) e gerenciar ativos de biblioteca estáticos de forma profissional no Next.js! 💻

@@ -1,12 +1,24 @@
 "use client"
 
 import React from "react"
+import dynamic from "next/dynamic"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Mail, Phone, MapPin } from "lucide-react"
+
+// Importação dinâmica do componente de mapa com SSR desabilitado.
+// Isso evita erros relacionados ao carregamento de APIs de navegador (como 'window' e 'document') no servidor do Next.js.
+const MapaContato = dynamic(() => import("@/components/MapaContato"), {
+  ssr: false,
+  loading: () => (
+    <div className="h-[300px] w-full bg-slate-100 flex items-center justify-center text-slate-500 font-medium">
+      Carregando mapa...
+    </div>
+  ),
+})
 
 export default function Contato() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -108,19 +120,10 @@ export default function Contato() {
               </CardContent>
             </Card>
 
-            {/* Bloco do Mapa */}
-            <Card className="overflow-hidden">
-              <CardContent className="p-0">
-                <iframe
-                  title="Mapa de Localização"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975870008537!2d-46.6521903246702!3d-23.56134967879893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m3!1d3657.1975870008537!2d-46.6521903246702!3d-23.56134967879893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001310-100!5e0!3m2!1spt-BR!2sbr!4v1717270000000!5m2!1spt-BR!2sbr"
-                  width="100%"
-                  height="300"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+            {/* Bloco do Mapa com Leaflet Integrado */}
+            <Card className="overflow-hidden h-[302px] border border-slate-200 shadow-sm relative z-10">
+              <CardContent className="p-0 h-full w-full">
+                <MapaContato />
               </CardContent>
             </Card>
           </div>
