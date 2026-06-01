@@ -2,13 +2,31 @@
 
 Olá, pessoal! 👋 Prontos para dar vida à vitrine da nossa papelaria? 
 
-Hoje vamos aprender tudo sobre como gerenciar imagens de produtos, analisar a estrutura do nosso componente de **Card de Produto**, e no final, colocar **3 cards de forma manual** na nossa página principal para ver tudo funcionando lindamente.
+Hoje vamos aprender tudo sobre como instalar componentes da biblioteca **Shadcn/UI**, gerenciar imagens de produtos de forma correta e analisar a estrutura do componente de **Card de Produto**. No final, colocaremos **3 cards de forma manual** na nossa página principal para ver tudo funcionando em perfeita harmonia!
 
 Esse conhecimento é a base de qualquer e-commerce moderno e vai ajudar você a dominar a passagem de propriedades (Props) no React! 🚀
 
 ---
 
-## 📁 Passo 1: Organizando as Imagens dos Produtos
+## 🛠️ Passo 1: Instalando os Componentes do Shadcn/UI
+
+O nosso componente `CardProduto.tsx` é construído em cima de elementos elegantes e acessíveis da biblioteca **Shadcn/UI**. Para que o card funcione corretamente, precisamos garantir que estes três componentes estejam instalados na pasta de interface do nosso projeto:
+
+* **Card**: Fornece a moldura e a estrutura visual estruturada do card.
+* **Button**: Utilizado para o botão de compra/exibição do preço.
+* **Badge**: A etiqueta ou selo para indicar se o produto está em destaque.
+
+Para instalar todos eles de uma só vez, execute o seguinte comando no terminal na pasta raiz do seu projeto:
+
+```bash
+npx shadcn@latest add card button badge
+```
+
+> **💡 Nota Didática:** A ferramenta de linha de comando (CLI) do Shadcn irá baixar as definições e criará automaticamente os arquivos de estilo dentro da sua pasta `src/components/ui/` (por exemplo: `badge.tsx`, `button.tsx` e `card.tsx`). É mágica pura! ✨
+
+---
+
+## 📁 Passo 2: Organizando as Imagens dos Produtos
 
 No Next.js, todos os arquivos estáticos (como imagens, ícones e fontes) devem ficar dentro da pasta **`public`** na raiz do projeto. Isso permite que o navegador acesse as imagens de forma direta e super rápida.
 
@@ -27,7 +45,7 @@ Para manter nosso projeto organizado, siga estas etapas:
 
 ---
 
-## 🔍 Passo 2: Analisando o Componente `CardProduto.tsx`
+## 🔍 Passo 3: Analisando o Componente `CardProduto.tsx`
 
 Abra o arquivo `src/components/CardProduto.tsx`. Vamos dar uma olhada e entender a fundo a estrutura do nosso card. 
 
@@ -70,9 +88,9 @@ Graças ao operador lógico `&&` do React, a badge de **Destaque** só será des
 
 ---
 
-## 🛠️ Passo 3: Instanciando os Cards Manualmente na Página Principal
+## 🚀 Passo 4: Instanciando os Cards Manualmente na Página Principal
 
-Agora que compreendemos o componente e colocamos as imagens na pasta correta, vamos abrir o arquivo principal da nossa aplicação: **`src/app/page.tsx`**.
+Agora que instalamos os blocos de construção, organizamos as imagens e compreendemos o componente, vamos abrir o arquivo principal da nossa aplicação: **`src/app/page.tsx`**.
 
 Vamos remover o carregamento automático por um momento e colocar **3 cards de forma manual** passando cada um dos parâmetros no código. Isso ajuda a fixar como injetamos valores nas props!
 
@@ -151,4 +169,4 @@ Agora que os cards estão na tela, experimente fazer essas modificações no có
 
 ---
 
-🔥 **Excelente trabalho!** Você aprendeu a estruturar pastas públicas para arquivos estáticos, entendeu as propriedades de um componente React com TypeScript e estruturou um layout dinâmico e responsivo manualmente. Rumo ao topo! 🚀
+🔥 **Excelente trabalho!** Você aprendeu a instalar componentes usando a CLI do Shadcn/UI, a estruturar pastas estáticas de arquivos, entendeu os segredos de tipagem e lógica de um componente React com TypeScript e criou layouts dinâmicos manuais. Rumo ao topo! 🚀
