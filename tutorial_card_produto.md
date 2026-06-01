@@ -83,7 +83,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
-  CardAction,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -116,7 +115,14 @@ export default function CardProduto({
   }).format(price);
 
   return (
-    <Card className="relative mx-auto w-full max-w-sm pt-0">
+    <Card className="relative mx-auto w-full max-w-sm pt-0 overflow-hidden">
+      {/* Selo de destaque absoluto sobreposto no canto superior direito do card */}
+      {destaque && (
+        <Badge variant="secondary" className="absolute top-3 right-3 z-30 shadow-sm">
+          Destaque
+        </Badge>
+      )}
+
       {/* Container de imagem do produto */}
       <img
         src={imageSrc}
@@ -125,13 +131,6 @@ export default function CardProduto({
       />
       
       <CardHeader>
-        {/* Renderização condicional do selo de destaque */}
-        {destaque && (
-          <CardAction>
-            <Badge variant="secondary">Destaque</Badge>
-          </CardAction>
-        )}         
-        
         <CardTitle className="text-xl font-bold">{title}</CardTitle>
         <CardDescription className="text-sm text-slate-500">
           {description}
