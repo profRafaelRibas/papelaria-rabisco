@@ -9,7 +9,7 @@ Neste tutorial, você aprenderá a:
 
 ---
 
-## 📁 Passo 1: Criando a base de dados `produtos.json`
+## 📁 Passo 1: criando a base de dados `produtos.json`
 
 O arquivo JSON funciona como o nosso banco de dados simplificado. As chaves definidas para cada produto devem seguir exatamente as propriedades esperadas pelo nosso componente `CardProdutoProps`.
 
@@ -72,7 +72,7 @@ O arquivo JSON funciona como o nosso banco de dados simplificado. As chaves defi
 
 ---
 
-## 🛠️ Passo 2: Importando e filtrando os produtos na página principal
+## 🛠️ Passo 2: importando e filtrando os produtos na página principal
 
 No Next.js (com o App Router), você pode importar arquivos JSON diretamente para dentro do seu código JavaScript/TypeScript.
 
@@ -140,7 +140,7 @@ export default function Home() {
 
 ---
 
-## 📝 Exercício prático: Vitrine de todos os produtos
+## 📝 Exercício prático: vitrine de todos os produtos
 
 Para consolidar as técnicas aprendidas, o seu objetivo é criar uma nova página em seu projeto para listar **todos os produtos** contidos na base JSON, sem a aplicação do filtro de destaques.
 
@@ -153,4 +153,83 @@ Para consolidar as técnicas aprendidas, o seu objetivo é criar uma nova págin
 
 ---
 
-Este exercício validará a sua compreensão sobre o fluxo de roteamento do Next.js (App Router) e sua capacidade de trabalhar com estruturas de loops dinâmicos de dados em React! 💻
+## 📂 Material de apoio: passo a passo para a criação da página de produtos
+
+Se você encontrou dificuldades na execução do exercício prático ou deseja validar a sua solução, acompanhe o passo a passo a seguir para construir a página de vitrine completa de produtos de forma profissional.
+
+### 1. Criando a estrutura de diretórios e arquivos
+No Next.js (App Router), a URL `/produtos` é mapeada diretamente a partir da organização física de arquivos dentro do diretório `src/app/`.
+
+1. Crie uma pasta chamada **`produtos`** dentro do diretório `src/app/`.
+2. Dentro da pasta recém-criada, crie um arquivo chamado **`page.tsx`**.
+3. O caminho final do arquivo de rota deverá ser exatamente: **`src/app/produtos/page.tsx`**.
+
+### 2. Importando as dependências necessárias
+Para este arquivo, precisaremos de duas importações básicas:
+* O componente visual **`CardProduto`**, que desenha cada card de forma individualizada.
+* A base de dados estruturada **`produtos.json`**. Lembre-se de calcular o caminho relativo correto (três níveis acima: `../../../produtos.json`).
+
+### 3. Implementando o mapeamento dinâmico sem filtros
+Diferente da página inicial (`src/app/page.tsx`), onde filtramos os produtos em destaque, na página de vitrine completa leremos o array original importado direto do arquivo JSON e realizaremos o mapeamento pelo método `.map()` diretamente.
+
+### 4. Definindo a grade de exibição responsiva (Grid CSS)
+Para dispor os produtos na tela de forma harmoniosa tanto em celulares quanto em monitores amplos:
+* Usamos um contêiner de largura máxima (`max-w-7xl mx-auto`) para evitar que os cards fiquem espalhados excessivamente em monitores ultra-wide.
+* Aplicamos recuos laterais responsivos (`px-4 sm:px-6 lg:px-36`) para garantir um visual limpo em telas menores, mantendo o recuo estético original em computadores.
+* Estruturamos o grid responsivo (`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6`) que exibe 1 coluna no celular, 2 em telas médias-pequenas, 3 em telas médias e 4 em telas largas.
+
+### 5. Código-fonte completo da página de produtos (`src/app/produtos/page.tsx`)
+
+Copie e examine o código estruturado abaixo:
+
+```tsx
+import CardProduto from "@/components/CardProduto";
+import products from "../../../produtos.json";
+
+export default function Produtos() {
+  return (
+    // Recuos laterais responsivos (px-4 no mobile, escalando para px-36 em telas grandes)
+    <div className="w-full min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-36">
+      
+      {/* Contêiner de limite de largura máxima centralizado */}
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Cabeçalho de Introdução da Vitrine */}
+        <header className="mb-10 text-center md:text-left">
+          <h1 className="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+            Produtos da Papelaria Rabisco
+          </h1>
+          <p className="max-w-2xl text-slate-600 mx-auto md:mx-0">
+            Encontre todos os itens disponíveis na nossa loja, com preços e descrições completas.
+          </p>
+        </header>
+
+        {/* Grade de Layout Responsiva */}
+        <section className="w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center">
+            
+            {/* Mapeamento dinâmico sem aplicação de filtros */}
+            {products.map((product) => (
+              <CardProduto
+                key={product.id}
+                id={product.id}
+                title={product.title}
+                description={product.description}
+                price={product.price}
+                imageSrc={product.imageSrc}
+                destaque={product.destaque}
+              />
+            ))}
+            
+          </div>
+        </section>
+
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+Este passo a passo consolida os conceitos fundamentais de roteamento baseado em pastas do Next.js e manipulação dinâmica de coleções de dados estruturadas, garantindo um código em conformidade com as regras de renderização limpa do React 19. 💻
