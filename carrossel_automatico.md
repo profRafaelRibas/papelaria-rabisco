@@ -54,14 +54,16 @@ export default function Carrossel() {
 ```
 
 ### 3. Aplicar o plugin e os eventos no componente `<Carousel>`
-Agora, vamos passar o plugin para a propriedade `plugins` do componente `<Carousel>` e configurar os eventos de mouse para pausar e continuar o carrossel.
+Agora, vamos passar o plugin para a propriedade `plugins` do componente `<Carousel>` e configurar os eventos de mouse para pausar e continuar o carrossel. 
+
+> **⚠️ Dica de TypeScript:** Precisamos chamar os métodos do plugin dentro de funções de seta anônimas (`() => plugin.current.stop()`). Se passarmos o método diretamente, o TypeScript dará erro porque os eventos de mouse do React (`MouseEvent`) não são compatíveis com os parâmetros que o plugin espera por padrão.
 
 ```tsx
 <Carousel 
   plugins={[plugin.current]}
   className="w-full relative"
-  onMouseEnter={plugin.current.stop}
-  onMouseLeave={plugin.current.reset}
+  onMouseEnter={() => plugin.current.stop()}
+  onMouseLeave={() => plugin.current.reset()}
 >
 ```
 
@@ -104,8 +106,8 @@ export default function Carrossel() {
         <Carousel 
           plugins={[plugin.current]}
           className="w-full relative"
-          onMouseEnter={plugin.current.stop}
-          onMouseLeave={plugin.current.reset}
+          onMouseEnter={() => plugin.current.stop()}
+          onMouseLeave={() => plugin.current.reset()}
         >
             <CarouselContent>
                 {carrosselImagens.map((imagem, index) => (
@@ -137,9 +139,9 @@ export default function Carrossel() {
 1. **`plugins={[plugin.current]}`**: O Shadcn/UI é extremamente flexível. Ele permite passar um array de plugins para o Embla Carousel. Aqui passamos o nosso plugin configurado.
 2. **`delay: 3000`**: Tempo em milissegundos que cada slide ficará visível (3000ms = 3 segundos). Você pode alterar para o tempo que preferir!
 3. **`stopOnInteraction: true`**: Se o usuário clicar manualmente nas setas de próximo/anterior, o carrossel automático é pausado temporariamente para não atrapalhar a navegação manual da pessoa. Isso é ótima usabilidade!
-4. **`onMouseEnter={plugin.current.stop}`** e **`onMouseLeave={plugin.current.reset}`**:
-   * **`onMouseEnter`**: Pausa o autoplay quando o cursor do mouse entra na área do carrossel.
-   * **`onMouseLeave`**: Retoma o autoplay do ponto onde parou quando o cursor sai do carrossel.
+4. **`onMouseEnter={() => plugin.current.stop()}`** e **`onMouseLeave={() => plugin.current.reset()}`**:
+   * **`onMouseEnter`**: Pausa o autoplay usando uma arrow function quando o cursor do mouse entra na área do carrossel.
+   * **`onMouseLeave`**: Reinicia o timer do autoplay usando uma arrow function quando o cursor sai do carrossel, mantendo os tipos do TypeScript perfeitamente alinhados!
 
 ---
 
