@@ -1,4 +1,4 @@
-# 📦 Tutorial: Criação da Página de Contato Responsiva com Shadcn/UI e React-Leaflet no Next.js
+# 📦 Tutorial: Criação da página de contato responsiva com Shadcn/UI e React-Leaflet no Next.js
 
 Neste tutorial, você aprenderá a criar do zero uma **Página de Contato** profissional e moderna no Next.js utilizando TypeScript, ícones da biblioteca Lucide, Tailwind CSS, componentes da **Shadcn/UI** e a poderosa biblioteca de mapas abertos **React-Leaflet** (OpenStreetMap).
 
@@ -8,7 +8,7 @@ A página será estruturada em um layout totalmente responsivo:
 
 ---
 
-## 🛠️ Passo 1: Instalando os Componentes e Bibliotecas
+## 🛠️ Passo 1: instalando os componentes e bibliotecas
 
 Para estruturar a nossa página, precisaremos dos componentes visuais do Shadcn/UI e da biblioteca de mapas interativos Leaflet.
 
@@ -31,7 +31,7 @@ npm install --save-dev @types/leaflet
 
 ---
 
-## 🗺️ Passo 2: Criando o Componente de Mapa (`MapaContato.tsx`)
+## 🗺️ Passo 2: criando o componente de mapa (`MapaContato.tsx`)
 
 > **⚠️ Conceito Avançado do Next.js (SSR vs. APIs de Navegador):**
 > A biblioteca Leaflet foi desenvolvida para rodar diretamente no navegador, pois precisa acessar recursos globais como `window` e `document`. Como o Next.js pré-renderiza os componentes no servidor (Node.js) onde esses recursos não existem, importar a biblioteca de forma direta causaria o erro *ReferenceError: window is not defined*.
@@ -95,7 +95,7 @@ export default function MapaContato() {
 
 ---
 
-## 📁 Passo 3: Criando a Página de Rota Principal (`page.tsx`)
+## 📁 Passo 3: criando a página de rota principal (`page.tsx`)
 
 Agora, integraremos o mapa e as demais informações de contatos no arquivo de rota principal.
 
@@ -325,33 +325,33 @@ export default function Contato() {
 
 ---
 
-## 🖼️ Comparação Visual da Interface (Prints Reais do Sistema)
+## 🖼️ Comparação visual da interface (prints reais do sistema)
 
 Utilize as capturas físicas reais realizadas no navegador para comparar e validar a qualidade do seu layout:
 
-### 1. Visualização em Telas Desktop (Computadores)
+### 1. Visualização em telas desktop (computadores)
 Abaixo está o print real obtido na tela do computador. Note que o React-Leaflet renderiza os mapas com tiles OpenStreetMap com total nitidez, integrando perfeitamente a badge de crédito no canto inferior direito e o marcador personalizado de localização centralizado.
 
 ![Interface Desktop](/tutorial/contato_desktop.png)
 
-### 2. Visualização em Telas Mobile (Celulares)
+### 2. Visualização em telas mobile (celulares)
 Abaixo está o print real obtido em tela simulada de smartphone. Observe a fluidez com que a grade responsiva empilha os contêineres verticalmente, mantendo a área de digitação e navegação de mapa confortáveis para o usuário no celular.
 
 ![Interface Mobile](/tutorial/contato_mobile.png)
 
 ---
 
-## 🧐 Exercícios e Desafios Práticos
+## 🧐 Exercícios e desafios práticos
 
 Para consolidar as competências adquiridas de manipulação de estados e bibliotecas externas:
 
-1. **Monitoramento e Controle de Estado (`useState`)**:
+1. **Monitoramento e controle de estado (`useState`)**:
    Substitua o comportamento de envio padrão do formulário. Crie estados locais no React para capturar e monitorar o que o usuário digita nos campos `nome`, `email`, `assunto` e `mensagem` em tempo real. No método de envio (`handleSubmit`), exiba no alerta uma mensagem personalizada contendo o nome e o e-mail coletados.
-2. **Personalizando o Popup do Mapa**:
+2. **Personalizando o popup do mapa**:
    Modifique o conteúdo dentro da tag `<Popup>` em `src/components/MapaContato.tsx` para exibir informações adicionais, como o horário de funcionamento da Papelaria Rabisco ou um link clicável direcionando o usuário para rotas externas de trânsito.
-3. **Explorando a Configuração de Foco Activo**:
+3. **Explorando a configuração de foco ativo**:
    Abra os arquivos de componente do Shadcn em `src/components/ui/input.tsx` e `src/components/ui/textarea.tsx`. Tente modificar as propriedades de foco (`focus-visible:ring-...`) para que a borda utilize cores personalizadas associadas à Papelaria Rabisco.
 
 ---
 
-Você concluiu com sucesso a criação de uma página de contato responsiva avançada utilizando Shadcn/UI e React-Leaflet, compreendendo na prática como contornar os limites do Server-Side Rendering (SSR) e gerenciar ativos de biblioteca estáticos de forma profissional no Next.js! 💻
+Você concluiu com sucesso a criação de uma página de contato responsiva avançada utilizando Shadcn/UI e React-Leaflet, compreendendo na prática como contornar os limites do Server-Side Rendering (SSR) e gerenciar ativos de biblioteca estáticos de forma profissional no Next.js. 💻

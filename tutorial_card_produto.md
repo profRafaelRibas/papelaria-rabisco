@@ -1,4 +1,4 @@
-# 📦 Tutorial: Criação, Configuração e Uso do Card de Produto (`CardProduto`)
+# 📦 Tutorial: Criação, configuração e uso do card de produto (`CardProduto`)
 
 Neste tutorial, você aprenderá a estruturar e criar do zero um componente de **Card de Produto** reutilizável no Next.js utilizando TypeScript e os componentes da biblioteca **Shadcn/UI**. 
 
@@ -6,7 +6,7 @@ Ao final do processo, você configurará o armazenamento de imagens estáticas d
 
 ---
 
-## 🛠️ Passo 1: Instalando os Componentes do Shadcn/UI
+## 🛠️ Passo 1: Instalando os componentes do Shadcn/UI
 
 O nosso componente `CardProduto.tsx` é construído com base em elementos prontos da biblioteca **Shadcn/UI**. Para podermos utilizá-los, precisamos instalar três componentes específicos em nossa pasta de componentes de interface:
 
@@ -20,11 +20,11 @@ Execute o comando a seguir no terminal na pasta raiz do seu projeto para realiza
 npx shadcn@latest add card button badge
 ```
 
-> **💡 Nota Técnica:** O comando CLI do Shadcn baixa os arquivos de estilo diretamente na pasta `src/components/ui/` do seu projeto. Você verá três novos arquivos criados: `badge.tsx`, `button.tsx` e `card.tsx`.
+> **💡 Nota técnica:** O comando CLI do Shadcn baixa os arquivos de estilo diretamente na pasta `src/components/ui/` do seu projeto. Você verá três novos arquivos criados: `badge.tsx`, `button.tsx` e `card.tsx`.
 
 ---
 
-## 📁 Passo 2: Organizando as Imagens dos Produtos
+## 📁 Passo 2: Organizando as imagens dos produtos
 
 No Next.js, arquivos estáticos como imagens, ícones e fontes devem ficar armazenados no diretório **`public`** na raiz do projeto para que fiquem acessíveis publicamente.
 
@@ -43,7 +43,7 @@ Siga as etapas abaixo para estruturar suas imagens:
 
 ---
 
-## 🔍 Passo 3: Criando o Componente `CardProduto.tsx` do Zero
+## 🔍 Passo 3: Criando o componente `CardProduto.tsx` do zero
 
 Agora vamos criar a lógica e o visual do nosso componente de card de produto.
 
@@ -51,7 +51,7 @@ Agora vamos criar a lógica e o visual do nosso componente de card de produto.
 2. Crie um novo arquivo chamado **`CardProduto.tsx`**.
 3. Escreva o código do componente estruturado em etapas:
 
-### 1. Definição da Tipagem das Props
+### 1. Definição da tipagem das props
 Definimos com TypeScript as propriedades obrigatórias e opcionais que o componente deve receber para renderizar as informações corretas:
 
 ```typescript
@@ -65,7 +65,7 @@ interface CardProdutoProps {
 }
 ```
 
-### 2. Formatação da Moeda
+### 2. Formatação da moeda
 Para exibir o valor monetário de forma adequada para o público brasileiro, utilizamos a API nativa `Intl.NumberFormat` para formatar o preço em Real (BRL) automaticamente com o símbolo R$ e casas decimais ajustadas:
 
 ```typescript
@@ -75,7 +75,7 @@ const formattedPrice = new Intl.NumberFormat("pt-BR", {
 }).format(price);
 ```
 
-### 3. Escrevendo o Código Completo
+### 3. Escrevendo o código completo
 Copie e cole a estrutura completa do componente no arquivo `CardProduto.tsx`:
 
 ```tsx
@@ -153,7 +153,7 @@ export default function CardProduto({
 
 ---
 
-## 🚀 Passo 4: Instanciando os Cards Manualmente na Página Principal
+## 🚀 Passo 4: Instanciando os cards manualmente na página principal
 
 Com os componentes instalados e criados, o passo final é instanciar manualmente 3 cards de produtos diferentes na nossa página principal para ver o layout em funcionamento.
 
@@ -173,7 +173,7 @@ export default function Home() {
       {/* Título da Seção */}
       <div className="text-center my-10">
         <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
-          Produtos em Destaque
+          Produtos em destaque
         </h1>
         <p className="text-slate-500 mt-2">
           Os materiais mais procurados e organizados para sua rotina
@@ -223,7 +223,7 @@ export default function Home() {
 
 ---
 
-## 🧐 Exercícios de Fixação
+## 🧐 Exercícios de fixação
 
 Após a renderização dos cards na tela, faça as seguintes alterações de código para fixar os conceitos explicados:
 

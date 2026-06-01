@@ -1,4 +1,4 @@
-# 📦 Tutorial: Renderização Dinâmica com Listas de Produtos em JSON
+# 📦 Tutorial: Renderização dinâmica com listas de produtos em JSON
 
 Em aplicações web de grande porte, as informações que aparecem nas telas (como títulos, preços e imagens de produtos) geralmente são fornecidas por um banco de dados por meio de uma API. Durante o desenvolvimento e a prototipagem local, é uma excelente prática simular este comportamento utilizando arquivos de dados estruturados em formato **JSON (JavaScript Object Notation)**.
 
@@ -9,7 +9,7 @@ Neste tutorial, você aprenderá a:
 
 ---
 
-## 📁 Passo 1: Criando a Base de Dados `produtos.json`
+## 📁 Passo 1: Criando a base de dados `produtos.json`
 
 O arquivo JSON funciona como o nosso banco de dados simplificado. As chaves definidas para cada produto devem seguir exatamente as propriedades esperadas pelo nosso componente `CardProdutoProps`.
 
@@ -72,7 +72,7 @@ O arquivo JSON funciona como o nosso banco de dados simplificado. As chaves defi
 
 ---
 
-## 🛠️ Passo 2: Importando e Filtrando os Produtos na Página Principal
+## 🛠️ Passo 2: Importando e filtrando os produtos na página principal
 
 No Next.js (com o App Router), você pode importar arquivos JSON diretamente para dentro do seu código JavaScript/TypeScript.
 
@@ -100,7 +100,7 @@ export default function Home() {
       {/* Título da Seção */}
       <div className="text-center my-10">
         <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
-          Produtos em Destaque
+          Produtos em destaque
         </h1>
         <p className="text-slate-500 mt-2">
           Os materiais mais fofos e procurados selecionados para você
@@ -131,7 +131,7 @@ export default function Home() {
 
 ---
 
-## 🧐 Entendendo a Lógica dos Métodos Utilizados 🧠
+## 🧐 Entendendo a lógica dos métodos utilizados 🧠
 
 1. **`import products from "../../produtos.json"`**: Traz todos os objetos declarados na lista do arquivo JSON para uma variável do TypeScript chamada `products` (que se comporta como um Array de objetos).
 2. **`products.filter(...)`**: O método `.filter()` percorre cada item da lista e cria um novo array contendo apenas os elementos que satisfazem a regra fornecida (neste caso, o item deve ter a propriedade `destaque` estritamente igual a `true`).
@@ -140,15 +140,15 @@ export default function Home() {
 
 ---
 
-## 📝 Exercício Prático: Vitrine de Todos os Produtos
+## 📝 Exercício prático: Vitrine de todos os produtos
 
 Para consolidar as técnicas aprendidas, o seu objetivo é criar uma nova página em seu projeto para listar **todos os produtos** contidos na base JSON, sem a aplicação do filtro de destaques.
 
-### Instruções para o Exercício:
+### Instruções para o exercício:
 
-1. **Estrutura de Rota**: No Next.js (App Router), as páginas são criadas dentro de pastas que definem o endereço URL. Crie a pasta `produtos` dentro de `src/app/`. Em seguida, crie o arquivo **`page.tsx`** dentro dela. O caminho do arquivo será: `src/app/produtos/page.tsx`.
+1. **Estrutura de rota**: No Next.js (App Router), as páginas são criadas dentro de pastas que definem o endereço URL. Crie a pasta `produtos` dentro de `src/app/`. Em seguida, crie o arquivo **`page.tsx`** dentro dela. O caminho do arquivo será: `src/app/produtos/page.tsx`.
 2. **Importação**: No novo arquivo, importe o componente `CardProduto` e a lista `produtos.json` (atente-se para o caminho relativo correto do arquivo JSON).
-3. **Renderização Direta**: Renderize a lista completa de produtos diretamente usando o método `.map()`, sem utilizar o filtro `.filter()`.
+3. **Renderização direta**: Renderize a lista completa de produtos diretamente usando o método `.map()`, sem utilizar o filtro `.filter()`.
 4. **Layout**: Estruture a página com um cabeçalho próprio da vitrine (ex: "Nossos Produtos") e utilize a mesma estrutura de grid responsiva para que a exibição se comporte bem em computadores e celulares.
 
 ---

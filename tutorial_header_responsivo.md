@@ -1,4 +1,4 @@
-# 📦 Tutorial: Ajustes de Responsividade Global no Next.js (Header, Footer e Páginas)
+# 📦 Tutorial: Ajustes de responsividade global no Next.js (Header, Footer e páginas)
 
 Neste tutorial, você aprenderá as melhores práticas para tornar o seu projeto Next.js totalmente responsivo utilizando Tailwind CSS e TypeScript. 
 
@@ -6,7 +6,7 @@ A responsividade avançada exige atenção tanto nos elementos estruturais globa
 
 ---
 
-## 🛠️ Passo 1: O Papel dos Breakpoints e Paddings Fluidos no Tailwind CSS
+## 🛠️ Passo 1: o papel dos breakpoints e paddings fluidos no Tailwind CSS
 
 Para adaptar o comportamento visual com base na largura da tela do usuário, utilizamos a técnica de breakpoints do Tailwind CSS:
 
@@ -15,15 +15,15 @@ Para adaptar o comportamento visual com base na largura da tela do usuário, uti
 * **`md:hidden`**: Oculta elementos de controle adicionais a partir de telas desktop.
 * **`flex-col md:flex-row`**: Altera a orientação dos elementos. Ficam empilhados verticalmente no celular e organizados horizontalmente em telas amplas.
 
-### 🚨 O Perigo dos Paddings Laterais Fixos (`px-36`):
+### 🚨 O perigo dos paddings laterais fixos (px-36):
 Definir um recuo lateral fixo e alto como `px-36` (equivalente a 144px de cada lado) funciona muito bem em monitores amplos, mas **deforma completamente o layout em celulares**. Em uma tela móvel com largura média de 360px, sobrarão apenas cerca de 72px para todo o conteúdo, espremendo textos e quebrando os cards de produtos ao meio.
 
-**A Solução**: Utilize paddings fluidos e responsivos:
+**A solução**: utilize paddings fluidos e responsivos:
 * `px-4 sm:px-6 lg:px-36` (Inicia com recuo pequeno de 16px no mobile e escala gradativamente até o recuo original em telas de desktop).
 
 ---
 
-## 📁 Passo 2: Implementando o Cabeçalho Dinâmico (`Header.tsx`)
+## 📁 Passo 2: implementando o cabeçalho dinâmico (Header.tsx)
 
 Como o cabeçalho precisará lidar com a interação de abertura e fechamento do menu no navegador, ele precisa ser um **Client Component**.
 
@@ -119,7 +119,7 @@ export default function Header() {
 
 ---
 
-## 📁 Passo 3: Implementando o Rodapé Responsivo (`Footer.tsx`)
+## 📁 Passo 3: implementando o rodapé responsivo (Footer.tsx)
 
 O rodapé deve seguir a mesma consistência visual de preenchimento do cabeçalho e reorganizar seus créditos em coluna no celular.
 
@@ -149,7 +149,7 @@ export default function Footer() {
 
 ---
 
-## 📁 Passo 4: Corrigindo a Responsividade das Páginas (`produtos/page.tsx`)
+## 📁 Passo 4: corrigindo a responsividade das páginas (produtos/page.tsx)
 
 Agora, vamos aplicar a correção de responsividade global na nossa **Página de Produtos** para resolver o estrangulamento do título e a quebra indesejada dos cards na visualização móvel.
 
@@ -203,34 +203,34 @@ export default function Produtos() {
 
 ---
 
-## 🧐 Entendendo as Alterações Técnicas Efetuadas 🧠
+## 🧐 Entendendo as alterações técnicas efetuadas 🧠
 
-### 1. No Cabeçalho (`Header.tsx`):
+### 1. No cabeçalho (Header.tsx):
 * **`"use client"`**: Diretiva necessária no topo do arquivo para lidar com hooks de estado e eventos no cliente.
 * **Padding Responsivo (`px-4 sm:px-6 lg:px-36`)**: Garante recuo leve de 16px no mobile e 144px em monitores amplos.
 * **`relative` e `absolute`**: O menu mobile flutua por cima da página sem interferir ou empurrar a grade de layout padrão.
 
-### 2. No Rodapé (`Footer.tsx`):
+### 2. No rodapé (Footer.tsx):
 * **`flex-col md:flex-row`**: Alinha o rodapé em coluna no celular (para melhor aproveitamento do espaço) e em linha em telas amplas.
 * **`text-center md:text-left`**: Centraliza os textos em telas móveis e os joga para as extremidades em computadores.
 
-### 3. Na Página de Produtos (`page.tsx`):
+### 3. Na página de produtos (page.tsx):
 * **Substituição de `px-36` por `px-4 sm:px-6 lg:px-36`**: Ao remover o recuo lateral fixo de 288px no celular, liberamos espaço total na tela para renderizar o título e os cards de produtos perfeitamente, sem estrangulamento ou cortes.
 * **`max-w-7xl mx-auto`**: Limita a largura máxima do conteúdo. Em telas ultra-wide (monitores gigantes), a vitrine de produtos e o cabeçalho continuam centralizados e alinhados de forma impecável, seguindo padrões de UI de alta fidelidade.
 
 ---
 
-## 📝 Exercícios de Aprimoramento
+## 📝 Exercícios de aprimoramento
 
 Para exercitar suas competências em responsividade front-end:
 
-1. **Implementar Transição Suave**:
+1. **Implementar transição suave**:
    Pesquise e adicione classes de transição do Tailwind (ex: `transition-all duration-300 ease-in-out`) para suavizar a aparição do menu mobile no cabeçalho.
-2. **Indicação Visual de Rota Ativa**:
+2. **Indicação visual de rota ativa**:
    Utilize hooks do Next.js (como `usePathname`) para destacar o link da página atual visitada no menu com uma cor diferenciada (ex: azul).
-3. **Rodapé com Links Rápidos**:
+3. **Rodapé com links rápidos**:
    Modifique o rodapé (`Footer.tsx`). Adicione links de utilidades (Políticas, Termos, Redes Sociais) e certifique-se de que eles se alinham de forma responsiva ao lado do texto de direitos autorais.
 
 ---
 
-Você concluiu com sucesso a adequação de responsividade de modo geral na sua aplicação! Agora, seus componentes globais e páginas comportam-se de forma fluida e profissional em qualquer dispositivo. 💻
+Você concluiu com sucesso a adequação de responsividade de modo geral na sua aplicação. Agora, seus componentes globais e páginas comportam-se de forma fluida e profissional em qualquer dispositivo. 💻

@@ -1,4 +1,4 @@
-# 🚀 Tutorial: Implementação de Carrossel Automático (Autoplay) no Next.js com Shadcn/UI
+# 🚀 Tutorial: Implementação de carrossel automático (autoplay) no Next.js com Shadcn/UI
 
 Neste tutorial, você aprenderá a configurar a reprodução automática (autoplay) no componente de carrossel do seu projeto Next.js. Faremos isso utilizando o plugin oficial do **Embla Carousel** (a biblioteca base que o Shadcn/UI utiliza internamente).
 
@@ -6,7 +6,7 @@ Além da transição automática de slides, implementaremos uma boa prática de 
 
 ---
 
-## 🛠️ Passo 1: Instalar o Plugin de Autoplay
+## 🛠️ Passo 1: Instalar o plugin de autoplay
 
 O Embla Carousel gerencia recursos avançados por meio de plugins opcionais. Para adicionar o autoplay, instale o pacote oficial executando o comando abaixo no terminal da pasta raiz do seu projeto:
 
@@ -17,11 +17,11 @@ npm install embla-carousel-autoplay
 
 ---
 
-## 📝 Passo 2: Configurar o Componente do Carrossel
+## 📝 Passo 2: Configurar o componente do carrossel
 
 Abra o arquivo do seu componente de carrossel (por exemplo: `src/components/Carrossel.tsx`) e siga o roteiro de implementação técnica abaixo:
 
-### 1. Importar o React e o Plugin de Autoplay
+### 1. Importar o React e o plugin de autoplay
 No topo do arquivo, importe o `React` para ter acesso ao hook `useRef` e o plugin `Autoplay`:
 
 ```tsx
@@ -29,10 +29,10 @@ import React from "react"
 import Autoplay from "embla-carousel-autoplay"
 ```
 
-### 2. Declarar a Referência do Plugin
+### 2. Declarar a referência do plugin
 Dentro do escopo principal da função do componente, declare a instância do plugin encapsulada em um `useRef`.
 
-> **💡 Nota Técnica:** A utilização de `useRef` garante que a instância do plugin de autoplay persista de forma estável entre as renderizações do React. Isso evita que o temporizador (timer) seja reiniciado incorretamente a cada atualização visual do componente.
+> **💡 Nota técnica:** A utilização de `useRef` garante que a instância do plugin de autoplay persista de forma estável entre as renderizações do React. Isso evita que o temporizador (timer) seja reiniciado incorretamente a cada atualização visual do componente.
 
 ```tsx
 export default function Carrossel() {
@@ -47,10 +47,10 @@ export default function Carrossel() {
 }
 ```
 
-### 3. Associar o Plugin e os Eventos de Interação ao Componente `<Carousel>`
+### 3. Associar o plugin e os eventos de interação ao componente `<Carousel>`
 No retorno JSX, atualize a tag `<Carousel>` injetando o plugin e configurando os tratadores de eventos de mouse para pausar e retomar a rotação automática.
 
-> **⚠️ Ajuste de Tipagem no TypeScript:** Para evitar incompatibilidades de tipo entre as assinaturas de evento do React (`MouseEvent`) e os parâmetros esperados pelo plugin, chame os métodos `.stop()` e `.reset()` utilizando funções de seta anônimas (arrow functions).
+> **⚠️ Ajuste de tipagem no TypeScript:** Para evitar incompatibilidades de tipo entre as assinaturas de evento do React (`MouseEvent`) e os parâmetros esperados pelo plugin, chame os métodos `.stop()` e `.reset()` utilizando funções de seta anônimas (arrow functions).
 
 ```tsx
 <Carousel 
@@ -63,7 +63,7 @@ No retorno JSX, atualize a tag `<Carousel>` injetando o plugin e configurando os
 
 ---
 
-## 🖥️ Código Completo do Componente
+## 🖥️ Código completo do componente
 
 Aqui está o código final do arquivo `src/components/Carrossel.tsx` estruturado e revisado com suporte a TypeScript:
 
@@ -129,7 +129,7 @@ export default function Carrossel() {
 
 ---
 
-## 🧐 Detalhamento Técnico das Propriedades 🧠
+## 🧐 Detalhamento técnico das propriedades 🧠
 
 Para fins didáticos e fixação da lógica aplicada no componente:
 
