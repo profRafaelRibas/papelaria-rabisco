@@ -88,6 +88,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import Image from "next/image"
 
 // 1. Tipagem das propriedades do produto
 interface CardProdutoProps {
@@ -123,12 +124,16 @@ export default function CardProduto({
         </Badge>
       )}
 
-      {/* Container de imagem do produto */}
-      <img
-        src={imageSrc}
-        alt={title}
-        className="relative z-20 aspect-video w-full object-contain pt-4"
-      />
+      {/* Container de imagem do produto com Image do Next.js para otimização e SEO */}
+      <div className="relative w-full aspect-video mt-4">
+        <Image
+          src={imageSrc}
+          alt={title}
+          fill
+          className="object-contain p-2"
+          sizes="(max-width: 768px) 100vw, 384px"
+        />
+      </div>
       
       <CardHeader>
         <CardTitle className="text-xl font-bold">{title}</CardTitle>
