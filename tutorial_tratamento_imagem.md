@@ -29,7 +29,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import Image from "next/image"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 ```
 
 ## 3. Ajuste da tipagem das propriedades
@@ -97,27 +97,40 @@ export default function CardProduto({
 }: CardProdutoProps) {
   // Estado local com inicialização de fallback
   const [imgSrc, setImgSrc] = useState<string>(imageSrc || "/produtos/placeholder.png");
+  const imgRef = useRef<HTMLImageElement>(null);
 
   // Sincronização com alterações da propriedade externa
   useEffect(() => {
     setImgSrc(imageSrc || "/produtos/placeholder.png");
   }, [imageSrc]);
+
+  // Corrige a condição de corrida de hidratação na Vercel (onde a imagem falha antes do JS carregar)
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth === 0) {
+      setImgSrc("/produtos/placeholder.png");
+    }
+  }, []);
   
-  // ... restando da lógica do componente
+  // ... restante da lógica do componente
 }
 ```
 
 ---
 
-## 6. Utilização do evento onError no componente Image
+## 6. Utilização do evento onError no componente Image e tratamento de hidratação
 
-O componente `<Image>` do Next.js fornece uma propriedade nativa chamada `onError`. Esta propriedade recebe um retorno de chamada (callback) executado imediatamente após o navegador detectar uma falha na requisição da imagem de origem.
+O componente `<Image>` do Next.js fornece uma propriedade nativa chamada `onError`. Esta propriedade recebe um callback executado quando o navegador detecta uma falha na requisição da imagem de origem após a inicialização do React.
 
-Ao detectar a falha, o manipulador atualiza o estado local `imgSrc` para a URL da imagem de placeholder:
+No entanto, em ambientes de produção como a Vercel, a página HTML gerada pelo servidor (SSR) é carregada muito rapidamente. Isso faz com que o navegador tente baixar a imagem e falhe antes mesmo do JavaScript do React terminar de baixar e executar a hidratação (hydration) no cliente. Quando a hidratação ocorre, o evento `error` nativo já foi disparado e perdido pelo React, impedindo que o callback `onError` seja executado.
+
+Para solucionar essa condição de corrida, utilizamos uma referência `useRef` e uma verificação imediata no hook `useEffect` de montagem. O `useEffect` é acionado no cliente assim que a hidratação é finalizada. Nesse momento, verificamos se o elemento de imagem já completou seu fluxo de carregamento (`complete`) e se o tamanho natural do arquivo é zero (`naturalWidth === 0`), o que indica uma falha de download prévia à hidratação.
+
+Ao detectar a falha em qualquer um dos cenários, atualizamos o estado local `imgSrc` para a URL da imagem de placeholder:
 
 ```tsx
 <div className="relative w-full aspect-video mt-4">
   <Image
+    ref={imgRef}
     src={imgSrc}
     alt={title}
     fill
