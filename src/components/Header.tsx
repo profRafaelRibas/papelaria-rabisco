@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { Menu, X, Code2 } from "lucide-react"
 
@@ -15,12 +16,16 @@ export default function Header() {
         
         {/* Bloco de Logotipo e Título */}
         <div className="flex items-center gap-3">
-          {/* Logo do SENAI */}
-          <div className="flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" className="h-6 w-6 text-red-600 fill-current" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v2.06c-2.83.48-5 2.94-5 5.87s2.17 5.39 5 5.87v2.06zm2-2.06c2.83-.48 5-2.94 5-5.87s-2.17-5.39-5-5.87V4.07c3.95.49 7 3.85 7 7.93s-3.05 7.44-7 7.93v-2.06z"/>
-            </svg>
-            <span className="text-lg font-black text-red-600 tracking-tighter">SENAI</span>
+          {/* Logo oficial do SENAI */}
+          <div className="flex items-center">
+            <Image
+              src="/logo/senai.png"
+              alt="Logo oficial do SENAI"
+              width={110}
+              height={32}
+              className="h-7 w-auto object-contain"
+              priority
+            />
           </div>
 
           {/* Divisor vertical */}
@@ -45,9 +50,6 @@ export default function Header() {
           <Link href="/" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
             Início
           </Link>
-          <Link href="/contato" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
-            Contato
-          </Link>
         </nav>
 
         {/* Botão de Menu Sanduíche */}
@@ -70,13 +72,6 @@ export default function Header() {
             className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
           >
             Início
-          </Link>
-          <Link 
-            href="/contato" 
-            onClick={() => setIsOpen(false)}
-            className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
-          >
-            Contato
           </Link>
         </nav>
       )}
