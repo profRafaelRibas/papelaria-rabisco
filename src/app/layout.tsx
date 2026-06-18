@@ -14,9 +14,6 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "Portfólio de projetos - SENAI",
   description: "Portfólio de projetos de desenvolvimento frontend produzidos pelos alunos do curso técnico em Desenvolvimento de Sistemas do SENAI.",
-  icons: {
-    icon: "/logo/senai.png",
-  }
 };
 
 export default function RootLayout({
