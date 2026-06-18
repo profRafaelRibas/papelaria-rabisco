@@ -23,7 +23,7 @@ const MapaContato = dynamic(() => import("@/components/MapaContato"), {
 export default function Contato() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    alert("Mensagem enviada com sucesso! Entraremos em contato em breve.")
+    alert("Mensagem enviada com sucesso. Entraremos em contato em breve.")
   }
 
   return (
@@ -32,10 +32,10 @@ export default function Contato() {
         {/* Cabeçalho Principal */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-extrabold text-slate-800 tracking-tight">
-            Fale Conosco
+            Fale conosco
           </h1>
           <p className="text-slate-500 mt-3 text-lg">
-            Tem alguma dúvida, sugestão ou quer apenas dar um oi? Estamos prontos para atender você.
+            Caso tenha alguma dúvida, queira saber mais sobre os projetos ou entrar em contato com os alunos, utilize nossos canais de comunicação.
           </p>
         </div>
 
@@ -48,10 +48,10 @@ export default function Contato() {
             <Card>
               <CardHeader>
                 <CardTitle className="text-2xl font-bold text-slate-800">
-                  Canais de Atendimento
+                  Canais de atendimento
                 </CardTitle>
                 <CardDescription>
-                  Entre em contato diretamente através dos nossos telefones, e-mail ou redes sociais.
+                  Entre em contato diretamente com a coordenação do curso de Desenvolvimento de Sistemas do SENAI.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -63,7 +63,7 @@ export default function Contato() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-500">E-mail</p>
-                      <p className="text-slate-800 font-medium">contato@papelariarabisco.com.br</p>
+                      <p className="text-slate-800 font-medium">coordenacao.ds@senai.br</p>
                     </div>
                   </div>
 
@@ -72,8 +72,8 @@ export default function Contato() {
                       <Phone className="h-5 w-5 text-slate-700" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-500">Telefones</p>
-                      <p className="text-slate-800 font-medium">(11) 4002-8922 / (11) 99999-8888</p>
+                      <p className="text-sm font-semibold text-slate-500">Telefone</p>
+                      <p className="text-slate-800 font-medium">(11) 3273-5000</p>
                     </div>
                   </div>
 
@@ -83,7 +83,7 @@ export default function Contato() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-slate-500">Endereço</p>
-                      <p className="text-slate-800 font-medium">Av. Paulista, 1000 - Bela Vista, São Paulo - SP</p>
+                      <p className="text-slate-800 font-medium">Av. Paulista, 1313 - Bela Vista, São Paulo - SP</p>
                     </div>
                   </div>
                 </div>
@@ -133,16 +133,16 @@ export default function Contato() {
             <Card className="h-full">
               <CardHeader>
                 <CardTitle className="text-2xl font-bold text-slate-800">
-                  Envie uma Mensagem
+                  Envie uma mensagem
                 </CardTitle>
                 <CardDescription>
-                  Preencha o formulário abaixo e retornaremos o contato em até 24 horas úteis.
+                  Preencha o formulário para falar com os organizadores do portfólio.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-2">
-                    <Label htmlFor="nome">Nome Completo</Label>
+                    <Label htmlFor="nome">Nome completo</Label>
                     <Input id="nome" placeholder="Digite seu nome completo" required />
                   </div>
 
@@ -153,7 +153,7 @@ export default function Contato() {
 
                   <div className="space-y-2">
                     <Label htmlFor="assunto">Assunto</Label>
-                    <Input id="assunto" placeholder="Ex: Dúvida sobre entrega, sugestão de produtos" required />
+                    <Input id="assunto" placeholder="Ex: Parcerias, contratação de alunos, feedback de projetos" required />
                   </div>
 
                   <div className="space-y-2">
@@ -162,7 +162,7 @@ export default function Contato() {
                   </div>
 
                   <Button type="submit" className="w-full font-semibold">
-                    Enviar Mensagem
+                    Enviar mensagem
                   </Button>
                 </form>
               </CardContent>
