@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { UtensilsCrossed, Sparkles, Cpu, Dumbbell, Wrench, BookOpen, Code2, ExternalLink } from "lucide-react"
 
 interface Aluno {
@@ -179,6 +180,9 @@ export function getProjectName(aluno: Aluno) {
 }
 
 export default function CardAluno({ aluno }: CardAlunoProps) {
+  const [imageError, setImageError] = useState(false)
+  const [imageLoaded, setImageLoaded] = useState(false)
+
   const category = getProjectCategory(aluno);
   const IconComponent = getIconComponent(category.icon);
   const projectName = getProjectName(aluno);
@@ -188,15 +192,39 @@ export default function CardAluno({ aluno }: CardAlunoProps) {
 
   return (
     <div className="group flex flex-col bg-white rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md overflow-hidden">
-      {/* Capa com gradiente e ícone flutuante */}
-      <div className={`h-32 w-full bg-gradient-to-br ${category.gradient} flex items-center justify-center relative p-6 overflow-hidden`}>
-        {/* Elemento de fundo geométrico sutil */}
+      {/* Capa com imagem do site (screenshot) ou gradiente de fallback */}
+      <div className={`h-36 w-full bg-gradient-to-br ${category.gradient} flex items-center justify-center relative overflow-hidden border-b border-slate-100`}>
+        {/* Elemento de fundo geométrico sutil (visível se não houver imagem ou no fallback) */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
-        {/* Ícone flutuante no centro */}
-        <div className="p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 transition-transform duration-500 group-hover:scale-110">
-          <IconComponent className="h-8 w-8 text-white" />
-        </div>
+        {/* Ícone flutuante no centro (visível no fallback) */}
+        {(!hasDeploy || imageError) && (
+          <div className="p-4 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 transition-transform duration-500 group-hover:scale-110">
+            <IconComponent className="h-8 w-8 text-white" />
+          </div>
+        )}
+
+        {/* Captura de tela real do site (screenshot) com carregamento suave */}
+        {hasDeploy && !imageError && (
+          <>
+            {/* Indicador de carregamento em esqueleto por trás */}
+            {!imageLoaded && (
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-100 animate-pulse">
+                <IconComponent className="h-6 w-6 text-slate-400 animate-bounce" />
+              </div>
+            )}
+            <img
+              src={`https://api.microlink.io?url=${encodeURIComponent(aluno.deploy)}&screenshot=true&embed=screenshot.url`}
+              alt={`Captura de tela do projeto de ${aluno.aluno}`}
+              className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
+                imageLoaded ? "opacity-100" : "opacity-0"
+              }`}
+              onLoad={() => setImageLoaded(true)}
+              onError={() => setImageError(true)}
+              loading="lazy"
+            />
+          </>
+        )}
       </div>
 
       {/* Conteúdo do Card */}

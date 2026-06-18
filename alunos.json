@@ -1,0 +1,189 @@
+[
+  {
+    "id": "1",
+    "aluno": "Ana Beatriz",
+    "repositorio": "https://github.com/anabeatriz-mb/bella-flor.git",
+    "deploy": "https://bella-flor-rho.vercel.app/"
+  },
+  {
+    "id": "2",
+    "aluno": "Ana Clara",
+    "repositorio": "https://github.com/AnaClaraMendes399/lunari.git",
+    "deploy": "https://lunari-alpha.vercel.app/"
+  },
+  {
+    "id": "3",
+    "aluno": "Beatriz Souza",
+    "repositorio": "https://github.com/Beatriz-Sousa-Andrade/lumiere-sora.git",
+    "deploy": "https://lumiere-sora.vercel.app/"
+  },
+  {
+    "id": "4",
+    "aluno": "Daniel Pupo",
+    "repositorio": "https://github.com/DanielPupo/pupo-parfum.git",
+    "deploy": "https://pupo-parfum.vercel.app/"
+  },
+  {
+    "id": "5",
+    "aluno": "Emannoel Henrique",
+    "repositorio": "https://github.com/Emannoel-Henrique/abel_e_amigos",
+    "deploy": "https://abel-e-amigos.vercel.app/"
+  },
+  {
+    "id": "6",
+    "aluno": "Felipe Barros",
+    "repositorio": "https://github.com/Barros-sz/eletro-barros",
+    "deploy": "https://eletro-barros.vercel.app/?authuser=0"
+  },
+  {
+    "id": "7",
+    "aluno": "Félix Fonseca",
+    "repositorio": "https://github.com/fonseca-felix/frigorifico-bah?authuser=0",
+    "deploy": "https://frigorifico-bah.vercel.app/?authuser=0"
+  },
+  {
+    "id": "8",
+    "aluno": "Guilherme Costa",
+    "repositorio": "https://github.com/Glcost/apple.git",
+    "deploy": "https://apple-ashen-five.vercel.app"
+  },
+  {
+    "id": "9",
+    "aluno": "Isabelly Ferreira",
+    "repositorio": "https://github.com/isabelly-lima05/algodao_doce.git",
+    "deploy": "https://algodao-doce-six.vercel.app/"
+  },
+  {
+    "id": "10",
+    "aluno": "Isadora Jucá",
+    "repositorio": "https://github.com/isajuca/confeitaria-lumierepatisserie.git",
+    "deploy": "https://confeitaria-lumierepatisserie.vercel.app/"
+  },
+  {
+    "id": "11",
+    "aluno": "João Guilherme",
+    "repositorio": "https://github.com/jgarrudaa/joao-da-contrucao.git?authuser=0",
+    "deploy": "https://joao-da-contrucao.vercel.app/?authuser=0"
+  },
+  {
+    "id": "12",
+    "aluno": "João Marcondes",
+    "repositorio": "https://github.com/JvictorMarcon/acoustix.git?authuser=0",
+    "deploy": "https://acoustix-eight.vercel.app/?authuser=0"
+  },
+  {
+    "id": "13",
+    "aluno": "João Pedro Stadler",
+    "repositorio": "hhttps://github.com/Jpsantosx/titan-suplementes.git?authuser=0",
+    "deploy": "https://titan-suplementes.vercel.app/sobre?authuser=0"
+  },
+  {
+    "id": "14",
+    "aluno": "Joaquim Neto",
+    "repositorio": "https://github.com/JoaquimNeto17/peixaria-dinho.git?authuser=0",
+    "deploy": "https://peixaria-dinho.vercel.app/?authuser=0"
+  },
+  {
+    "id": "15",
+    "aluno": "John Cristopher",
+    "repositorio": "https://github.com/John-Cristopher/boutique_militech.git?authuser=0",
+    "deploy": "https://boutique-militech.vercel.app/?authuser=0"
+  },
+  {
+    "id": "16",
+    "aluno": "Júlio",
+    "repositorio": "https://github.com/julio-aurelio/loja_de_carro?authuser=0",
+    "deploy": "https://loja-de-carro-topaz.vercel.app/?authuser=0"
+  },
+  {
+    "id": "17",
+    "aluno": "Lívia Matos",
+    "repositorio": "",
+    "deploy": "https://petshop-livia-w5l6.vercel.app/produtos?authuser=0"
+  },
+  {
+    "id": "18",
+    "aluno": "Lorena Rinaldo",
+    "repositorio": "https://github.com/Lorena-Rinaldo/lootbox?authuser=0",
+    "deploy": "https://lootbox-5obf.vercel.app/?authuser=0"
+  },
+  {
+    "id": "19",
+    "aluno": "Lucas Assis Andrela",
+    "repositorio": "https://github.com/lucasandrela/bazar-do-baltazar?authuser=0",
+    "deploy": "https://bazar-do-baltazar.vercel.app/?authuser=0"
+  },
+  {
+    "id": "20",
+    "aluno": "Luiz Felipe",
+    "repositorio": "https://github.com/LuizFelipeBarros/farmacia-pyoi?authuser=0",
+    "deploy": "https://farmacia-pyoi.vercel.app/?authuser=0"
+  },
+  {
+    "id": "21",
+    "aluno": "Maria Prestes",
+    "repositorio": "https://github.com/mariajschimidt/petit-plushie?authuser=0",
+    "deploy": "https://petit-plushie.vercel.app/?authuser=0"
+  },
+  {
+    "id": "22",
+    "aluno": "Mauro Junior",
+    "repositorio": "https://github.com/omaurojunior/arena-moda-cowntry?authuser=0",
+    "deploy": "https://arena-moda-cowntry.vercel.app/?authuser=0"
+  },
+  {
+    "id": "23",
+    "aluno": "Mayara Alves",
+    "repositorio": "https://github.com/mayaa-lves/doceria-sodie?authuser=0",
+    "deploy": "https://doceria-sodie.vercel.app/?authuser=0"
+  },
+  {
+    "id": "24",
+    "aluno": "Nicolly Oliveira",
+    "repositorio": "https://github.com/NicollyOliveiraS/bookgarden?authuser=0",
+    "deploy": "https://bookgarden.vercel.app/?authuser=0"
+  },
+  {
+    "id": "25",
+    "aluno": "Pedro Henrique Francisconi",
+    "repositorio": "https://github.com/PedroFrancisconi/francisconi-tenis?authuser=0",
+    "deploy": "https://francisconi-tenis.vercel.app/?authuser=0"
+  },
+  {
+    "id": "26",
+    "aluno": "Pedro Henrique Vasconcelos",
+    "repositorio": "https://github.com/PedroHenriqueVM/soccer-shirts?authuser=0",
+    "deploy": "https://soccer-shirts.vercel.app/?authuser=0"
+  },
+  {
+    "id": "27",
+    "aluno": "Pedro Morais",
+    "repositorio": "https://github.com/pedromorais15/suplementos-pedro?authuser=0",
+    "deploy": "https://suplementos-pedro.vercel.app/?authuser=0"
+  },
+  {
+    "id": "28",
+    "aluno": "Pietro Rodrigues",
+    "repositorio": "https://github.com/mantuanpietro/espeto-gepeto?authuser=0",
+    "deploy": "https://espeto-gepeto.vercel.app/?authuser=0"
+  },
+  {
+    "id": "29",
+    "aluno": "Rebeca Diniz",
+    "repositorio": "https://github.com/rebecasenai/pop-dress?authuser=0",
+    "deploy": "https://pop-dress-oquw.vercel.app/?authuser=0"
+  },
+  {
+    "id": "30",
+    "aluno": "Vinicius Mariozi",
+    "repositorio": "https://github.com/ViniciusMarioziOliveira/Remembrance_Library?authuser=0",
+    "deploy": "https://remembrance-library.vercel.app/?authuser=0"
+  },
+  {
+    "id": "31",
+    "aluno": "Yan Proenca",
+    "repositorio": "https://github.com/Yan-Proenca/tech-ohmi-ecommerce-interface?authuser=0",
+    "deploy": "https://tech-ohmi-ecommerce-interface.vercel.app/?authuser=0"
+  }
+
+]
