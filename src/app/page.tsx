@@ -51,6 +51,14 @@ export default function Home() {
   const totalPublicados = alunos.filter(a => !!a.deploy).length
   const totalRepositorios = alunos.filter(a => !!a.repositorio).length
 
+  // Função para contar a quantidade de projetos pertencentes a cada categoria
+  const obterQuantidadePorCategoria = (categoria: string) => {
+    if (categoria === "Todos") {
+      return alunos.length
+    }
+    return alunos.filter((aluno) => getProjectCategory(aluno).name === categoria).length
+  }
+
   return (
     <div className="w-full min-h-screen bg-slate-50/50 pb-16">
       {/* Seção Hero de Introdução */}
@@ -166,17 +174,25 @@ export default function Home() {
             <div className="flex flex-wrap gap-2">
               {categorias.map((cat) => {
                 const isActive = categoriaAtiva === cat
+                const quantidade = obterQuantidadePorCategoria(cat)
                 return (
                   <button
                     key={cat}
                     onClick={() => setCategoriaAtiva(cat)}
-                    className={`px-4 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                       isActive
                         ? "bg-blue-600 border-blue-600 text-white shadow-sm"
                         : "bg-slate-50 border-slate-200 hover:border-slate-300 text-slate-600"
                     }`}
                   >
-                    {cat}
+                    <span>{cat}</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
+                      isActive
+                        ? "bg-blue-500 text-white"
+                        : "bg-slate-200/80 text-slate-500"
+                    }`}>
+                      {quantidade}
+                    </span>
                   </button>
                 )
               })}
