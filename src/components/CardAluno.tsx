@@ -49,7 +49,8 @@ export function getProjectCategory(aluno: Aluno) {
     repo.includes("cowntry") || dep.includes("cowntry") ||
     repo.includes("dress") || dep.includes("dress") ||
     repo.includes("tenis") || dep.includes("tenis") ||
-    repo.includes("francisconi") || dep.includes("francisconi")
+    repo.includes("francisconi") || dep.includes("francisconi") ||
+    repo.includes("lumiere-sora") || dep.includes("lumiere-sora")
   ) {
     return {
       name: "Moda e beleza",
