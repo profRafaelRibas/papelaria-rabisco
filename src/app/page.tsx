@@ -66,8 +66,9 @@ export default function Home() {
             <p className="text-slate-500 mt-4 text-base leading-relaxed">
               Este espaço apresenta as interfaces de e-commerce e sites institucionais desenvolvidos
               de forma autônoma pelos estudantes do curso técnico em Desenvolvimento de Sistemas do SENAI.
-              Os projetos aplicam conceitos de semântica HTML, estilização responsiva com CSS e manipulação
-              dinâmica de dados com JavaScript.
+              Os projetos utilizam o framework Next.js e incorporam conceitos estruturais de componentização,
+              estilização responsiva com CSS, acessibilidade por meio de atributos ARIA,
+              gerenciamento de estados com React, TypeScript e manipulação dinâmica de dados.
             </p>
           </div>
 
