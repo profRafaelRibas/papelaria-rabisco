@@ -27,7 +27,9 @@ export function getProjectCategory(aluno: Aluno) {
     repo.includes("peixaria") || dep.includes("peixaria") ||
     repo.includes("dinho") || dep.includes("dinho") ||
     repo.includes("espeto") || dep.includes("espeto") ||
-    repo.includes("gepeto") || dep.includes("gepeto")
+    repo.includes("gepeto") || dep.includes("gepeto") ||
+    repo.includes("frigorifico") || dep.includes("frigorifico") ||
+    repo.includes("bah") || dep.includes("bah")
   ) {
     return {
       name: "Alimentação",
@@ -39,7 +41,6 @@ export function getProjectCategory(aluno: Aluno) {
 
   // Moda e beleza
   if (
-    repo.includes("flor") || dep.includes("flor") ||
     repo.includes("parfum") || dep.includes("parfum") ||
     repo.includes("pupo") || dep.includes("pupo") ||
     repo.includes("boutique") || dep.includes("boutique") ||
@@ -103,7 +104,11 @@ export function getProjectCategory(aluno: Aluno) {
     repo.includes("bazar") || dep.includes("bazar") ||
     repo.includes("baltazar") || dep.includes("baltazar") ||
     repo.includes("plushie") || dep.includes("plushie") ||
-    repo.includes("petit") || dep.includes("petit")
+    repo.includes("petit") || dep.includes("petit") ||
+    repo.includes("flor") || dep.includes("flor") ||
+    repo.includes("bella-flor") || dep.includes("bella-flor") ||
+    repo.includes("abel") || dep.includes("abel") ||
+    repo.includes("amigos") || dep.includes("amigos")
   ) {
     return {
       name: "Serviços e casa",
@@ -118,8 +123,7 @@ export function getProjectCategory(aluno: Aluno) {
     repo.includes("book") || dep.includes("book") ||
     repo.includes("garden") || dep.includes("garden") ||
     repo.includes("library") || dep.includes("library") ||
-    repo.includes("remembrance") || dep.includes("remembrance") ||
-    repo.includes("abel") || dep.includes("abel")
+    repo.includes("remembrance") || dep.includes("remembrance")
   ) {
     return {
       name: "Livros e cultura",
@@ -190,6 +194,9 @@ export default function CardAluno({ aluno }: CardAlunoProps) {
   const hasRepo = !!aluno.repositorio;
   const hasDeploy = !!aluno.deploy;
 
+  // Corrige possíveis erros de digitação na URL do repositório (ex: hhttps://)
+  const repoUrl = aluno.repositorio ? aluno.repositorio.replace(/^hhttp/, "http") : "";
+
   return (
     <div className="group flex flex-col bg-white rounded-2xl border border-slate-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md overflow-hidden">
       {/* Capa com imagem do site (screenshot) ou gradiente de fallback */}
@@ -204,7 +211,7 @@ export default function CardAluno({ aluno }: CardAlunoProps) {
           </div>
         )}
 
-        {/* Captura de tela real do site (screenshot) com carregamento suave */}
+        {/* Captura de tela real do site (screenshot) com carregamento suave usando Eleventy Screenshot Service */}
         {hasDeploy && !imageError && (
           <>
             {/* Indicador de carregamento em esqueleto por trás */}
@@ -214,7 +221,7 @@ export default function CardAluno({ aluno }: CardAlunoProps) {
               </div>
             )}
             <img
-              src={`https://api.microlink.io?url=${encodeURIComponent(aluno.deploy)}&screenshot=true&embed=screenshot.url`}
+              src={`https://v1.screenshot.11ty.dev/${encodeURIComponent(aluno.deploy)}/medium/`}
               alt={`Captura de tela do projeto de ${aluno.aluno}`}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
                 imageLoaded ? "opacity-100" : "opacity-0"
@@ -256,7 +263,7 @@ export default function CardAluno({ aluno }: CardAlunoProps) {
         <div className="flex gap-3 mt-6 pt-4 border-t border-slate-50">
           {hasRepo ? (
             <a
-              href={aluno.repositorio}
+              href={repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors border border-slate-200/50"
