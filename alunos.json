@@ -87,7 +87,7 @@
     "id": "15",
     "aluno": "John Cristopher",
     "repositorio": "https://github.com/John-Cristopher/boutique_militech.git?authuser=0",
-    "deploy": "https://boutique-militech.vercel.app/?authuser=0"
+    "deploy": "https://gear-militech.vercel.app/"
   },
   {
     "id": "16",
@@ -98,8 +98,8 @@
   {
     "id": "17",
     "aluno": "Lívia Matos",
-    "repositorio": "",
-    "deploy": "https://petshop-livia-w5l6.vercel.app/produtos?authuser=0"
+    "repositorio": "https://github.com/liviadmatos/petshop-livia.git",
+    "deploy": "https://petshop-livia-w5l6.vercel.app/"
   },
   {
     "id": "18",

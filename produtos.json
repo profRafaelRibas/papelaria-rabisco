@@ -3,48 +3,54 @@
     "id": "1",
     "title": "Apontador Escolar",
     "description": "Apontador compacto com reservatório para aparas de lápis.",
-    "price": 8.90,
+    "price": 8.9,
     "imageSrc": "/produtos/Apontador.png",
-    "destaque": false
+    "destaque": false,
+    "categoria": "Acessórios"
   },
   {
     "id": "2",
     "title": "Borracha Escolar",
     "description": "Borracha macia de alta durabilidade, ideal para apagar sem danificar o papel.",
-    "price": 6.50,
+    "price": 6.5,
     "imageSrc": "/produtos/Borracha Escolar.png",
-    "destaque": false
+    "destaque": false,
+    "categoria": "Acessórios"
   },
   {
     "id": "3",
     "title": "Caderno Inteligente Pastel",
     "description": "Caderno com discos e folhas reposicionáveis. Capa premium em tons pastel.",
-    "price": 89.90,
+    "price": 89.9,
     "imageSrc": "/produtos/caderno.png",
-    "destaque": true
+    "destaque": true,
+    "categoria": "Cadernos"
   },
   {
     "id": "4",
     "title": "Kit Canetas Gel - 12 Cores",
     "description": "Escrita macia e cores vibrantes. Inclui cores básicas, pastel e tons neon.",
-    "price": 45.00,
+    "price": 45,
     "imageSrc": "/produtos/canetas.png",
-    "destaque": true
+    "destaque": true,
+    "categoria": "Escrita"
   },
   {
     "id": "5",
     "title": "Estojo Holográfico Grande",
     "description": "Estojo espaçoso com divisórias organizadoras e acabamento reflexivo.",
-    "price": 34.90,
+    "price": 34.9,
     "imageSrc": "/produtos/estojo.png",
-    "destaque": true
+    "destaque": true,
+    "categoria": "Organização"
   },
   {
     "id": "6",
     "title": "Marcador de Texto Neon",
     "description": "Marcadores com cores neon de alto brilho para destaque de estudos.",
-    "price": 14.90,
+    "price": 14.9,
     "imageSrc": "/produtos/Marcador de Texto.png",
-    "destaque": true
+    "destaque": false,
+    "categoria": "Escrita"
   }
 ]
