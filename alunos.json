@@ -87,7 +87,7 @@
     "id": "15",
     "aluno": "John Cristopher",
     "repositorio": "https://github.com/John-Cristopher/boutique_militech.git?authuser=0",
-    "deploy": "https://gear-militech.vercel.app/"
+    "deploy": "https://gear-militech.vercel.app/?authuser=0"
   },
   {
     "id": "16",
