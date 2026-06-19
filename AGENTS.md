@@ -22,4 +22,5 @@ Este arquivo define as regras de redação e o tom de voz técnico que devem ser
 * **Vocabulário de design de código**: Substitua expressões infantis ou puramente emotivas por terminologia técnica profissional de design e arquitetura de software:
   * Evite termos como: "mágica", "mágica pura", "mágica acontece", "incrível", "maravilhoso", "perfeitamente", "facilmente", "super simples", "passo de mágica".
   * Utilize em seu lugar: "comportamento dinâmico", "comportamento esperado", "renderização nativa", "processamento automatizado", "solução robusta", "arquitetura limpa", "padrão de projeto".
+  * Evitar o uso capitalizado em títulos, exceto quando for a primeira palavra ou nomes próprios.
 * **Exclamações**: Evite o uso de pontos de exclamação (`!`) no final de frases técnicas, exceto em avisos estruturados e alertas de grande importância. As instruções e explicações devem ser neutras e objetivas.

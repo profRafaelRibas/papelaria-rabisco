@@ -26,7 +26,7 @@ export default function RootLayout({
       lang="pt-br"
       className={`${roboto.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="max-h-screen flex flex-col">
         <Header/>
         <main className="flex-1">
           {children}

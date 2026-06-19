@@ -52,5 +52,20 @@
     "imageSrc": "/produtos/Marcador de Texto.png",
     "destaque": false,
     "categoria": "Escrita"
+  },
+  {
+    "id": "7",
+    "title": "Lápis de Escrever de Teste (Sem Imagem)",
+    "description": "Produto de teste para verificar a ausência de caminho de imagem no JSON.",
+    "price": 2.50,
+    "destaque": false
+  },
+  {
+    "id": "8",
+    "title": "Corretivo Escolar de Teste (Imagem Inválida)",
+    "description": "Produto de teste para verificar o comportamento de fallback após erro de carregamento da imagem.",
+    "price": 5.90,
+    "imageSrc": "/produtos/imagem-invalida-teste.png",
+    "destaque": false
   }
 ]
